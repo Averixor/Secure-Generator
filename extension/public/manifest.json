@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "1.1.2",
+  "description": "__MSG_extDescription__",
+  "default_locale": "uk",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0v80bjAFnrucz5Ih/SmHjDbsWkzjh8EzryYcWdOWmzXm5kgnOMnIt9FRrzSVYwZZa2GMDWzySQ9O8mA2sLaRS1BWtbKYfvwcUXX0TvM/IBDA2U1i7aKQxcuMcphoXUEsLeAdyq6OBGR9+LwQq4V9qBNjFgyEMXZnIkI5ODzNGScUnms014iZxwCujR+aVVom/ywpXDDGVR23MogXn7lVUhStWzCYIdeE9B7u2SGAKOKcCtgGcE/MOOfRZH+/+f4UHAEkZamFr5P37s1SGlCY2JtOzYreKUScEILszf5iAnSfBboXmpycc7ne25rqObYZz7MAgK/YN7yczazQ6LptkwIDAQAB",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_extName__"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "activeTab", "nativeMessaging", "clipboardWrite"],
+  "optional_permissions": ["clipboardRead"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

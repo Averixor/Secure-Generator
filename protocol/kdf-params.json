@@ -1,0 +1,22 @@
+{
+  "protocol": "secure-generator/1",
+  "production": {
+    "alg": "argon2id",
+    "saltLength": 16,
+    "memoryKiB": 65536,
+    "iterations": 3,
+    "parallelism": 1,
+    "hashLength": 32,
+    "targetUnlockMs": "500-1000",
+    "measuredMs": 537,
+    "note": "Measured on the development Windows 11 PC: 748 ms, 451 ms, 537 ms for Argon2id 64 MiB / 3 iterations. Recorded value is the third run."
+  },
+  "testOnly": {
+    "alg": "argon2id",
+    "saltLength": 16,
+    "memoryKiB": 8192,
+    "iterations": 1,
+    "parallelism": 1,
+    "hashLength": 32
+  }
+}

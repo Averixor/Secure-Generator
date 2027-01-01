@@ -1,0 +1,51 @@
+# Build
+**/bin/
+**/obj/
+**/out/
+**/.gradle/
+**/build/
+**/node_modules/
+**/dist-tmp/
+extension/dist/
+android/.idea/
+android/local.properties
+android/*.iml
+android/app/release/
+*.user
+*.suo
+.vs/
+
+# Secrets and local keys — never commit
+**/*.keystore
+**/*.jks
+**/keystore.properties
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/local.properties
+**/.env
+**/.env.*
+**/secrets.json
+windows/installer/sideload-key.*
+windows/installer/AppFiles.wxs
+
+# Local vaults and runtime data
+**/vault-data/
+**/*.sgvault
+**/*.sgbackup
+**/*.log
+
+# Local publish output and QA screenshots
+windows/publish/
+emulator_*.png
+
+# Release binaries stay on GitHub Releases; hashes stay in dist/
+dist/*.apk
+dist/*.msi
+dist/*.zip
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

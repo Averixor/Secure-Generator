@@ -1,0 +1,148 @@
+<Window x:Class="SecureGenerator.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Secure Generator" Height="650" Width="820" MinWidth="640" MinHeight="460"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource FgBrush}">
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+      <TextBlock Text="Secure Generator" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
+      <Button x:Name="SettingsLink" MinWidth="120" Height="32" Margin="0,0,8,0" Click="OpenSettings"/>
+      <Button x:Name="LockButton" Width="130" Height="32" Margin="0,0,8,0" Click="OnLock"/>
+      <Button x:Name="ExitButton" Width="100" Height="32" Click="OnExit"/>
+    </StackPanel>
+    <Grid>
+    <TabControl x:Name="Pages">
+      <TabItem x:Name="GeneratorTab">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel MaxWidth="510" Margin="22">
+            <TextBlock x:Name="LoginLevelLabel" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,8"/>
+            <UniformGrid Columns="3" Margin="0,0,0,14">
+              <RadioButton x:Name="Login0" GroupName="Login" Height="36" VerticalContentAlignment="Center" IsChecked="False"/>
+              <RadioButton x:Name="Login1" GroupName="Login" Height="36" VerticalContentAlignment="Center" IsChecked="True"/>
+              <RadioButton x:Name="Login2" GroupName="Login" Height="36" VerticalContentAlignment="Center" IsChecked="False"/>
+            </UniformGrid>
+            <TextBlock x:Name="PasswordLevelLabel" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,8"/>
+            <UniformGrid Columns="3" Margin="0,0,0,14">
+              <RadioButton x:Name="Password0" GroupName="Password" Height="36" VerticalContentAlignment="Center" IsChecked="False"/>
+              <RadioButton x:Name="Password1" GroupName="Password" Height="36" VerticalContentAlignment="Center" IsChecked="True"/>
+              <RadioButton x:Name="Password2" GroupName="Password" Height="36" VerticalContentAlignment="Center" IsChecked="False"/>
+            </UniformGrid>
+            <Button x:Name="GenerateButton" Height="42" Click="OnGenerate" FontWeight="SemiBold"/>
+            <TextBlock x:Name="StatusText" Margin="0,10,0,12" TextWrapping="Wrap"/>
+            <TextBlock x:Name="LoginLabel"/>
+            <TextBox x:Name="LoginOut" Height="34" IsReadOnly="True" FontFamily="Consolas" Margin="0,0,0,8"/>
+            <TextBlock x:Name="PasswordLabel"/>
+            <TextBox x:Name="PasswordOut" Height="34" IsReadOnly="True" FontFamily="Consolas" Margin="0,0,0,8"/>
+            <StackPanel Orientation="Horizontal">
+              <Button x:Name="CopyLoginButton" MinWidth="140" Height="32" Margin="0,0,8,0" Click="OnCopyLogin"/>
+              <Button x:Name="CopyPasswordButton" MinWidth="150" Height="32" Margin="0,0,8,0" Click="OnCopyPassword"/>
+              <Button x:Name="CopyBothButton" MinWidth="150" Height="32" Click="OnCopyBoth"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="HistoryTab">
+        <DockPanel Margin="8">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button x:Name="DeleteButton" DockPanel.Dock="Right" Width="110" Click="OnDelete"/>
+            <Button x:Name="SaveMetaButton" DockPanel.Dock="Right" Width="110" Margin="0,0,8,0" Click="OnSaveMeta"/>
+            <ComboBox x:Name="SortBox" DockPanel.Dock="Right" Width="160" Height="30" Margin="0,0,8,0" SelectionChanged="OnSortChanged"/>
+            <TextBox x:Name="SearchBox" Height="30" TextChanged="OnSearch"/>
+  </DockPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+            <ListBox x:Name="HistoryList" SelectionChanged="OnHistorySelected"/>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+              <TextBlock x:Name="TitleLabel"/>
+              <TextBox x:Name="TitleBox" Height="30" Margin="0,0,0,8"/>
+              <TextBlock x:Name="MetaDomainLabel"/>
+              <TextBox x:Name="MetaDomainBox" Height="30" Margin="0,0,0,8"/>
+              <TextBlock x:Name="NoteLabel"/>
+              <TextBox x:Name="NoteBox" Height="80" TextWrapping="Wrap" Margin="0,0,0,8"/>
+              <TextBox x:Name="HistoryLogin" IsReadOnly="True" Height="30" FontFamily="Consolas" Margin="0,0,0,8"/>
+              <TextBox x:Name="HistoryPassword" IsReadOnly="True" Height="30" FontFamily="Consolas" Margin="0,0,0,8"/>
+              <Button x:Name="CopyHistoryLoginButton" Height="32" Margin="0,0,0,8" Click="OnCopyHistoryLogin"/>
+              <Button x:Name="CopyHistoryPasswordButton" Height="32" Click="OnCopyHistoryPassword"/>
+            </StackPanel>
+          </Grid>
+  </DockPanel>
+      </TabItem>
+    </TabControl>
+    <ScrollViewer x:Name="Preferences" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+      <StackPanel MaxWidth="580">
+      <Expander x:Name="SyncTab" Margin="8">
+        <StackPanel Margin="8">
+          <TextBlock x:Name="SyncHint" TextWrapping="Wrap" Margin="0,0,0,8"/>
+          <CheckBox x:Name="LanBox" Click="OnLanToggle"/>
+          <TextBlock x:Name="LanStatus" Margin="0,8,0,8"/>
+          <Button x:Name="PairButton" Width="200" Height="32" HorizontalAlignment="Left" Click="OnStartPairing"/>
+          <TextBlock x:Name="PairInfo" Margin="0,8,0,8" TextWrapping="Wrap"/>
+          <TextBlock x:Name="PendingText" Margin="0,0,0,8"/>
+          <ListBox x:Name="DeviceList" Height="180"/>
+          <Button x:Name="RevokeButton" Width="140" Height="32" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnRevoke"/>
+        </StackPanel>
+      </Expander>
+      <Expander x:Name="SettingsTab" IsExpanded="True" Margin="8">
+        <StackPanel Margin="8" Width="520" HorizontalAlignment="Left">
+          <TextBlock x:Name="LanguageLabel"/>
+          <ComboBox x:Name="LanguageBox" Height="30" Margin="0,0,0,8"/>
+          <TextBlock x:Name="ThemeLabel"/>
+          <ComboBox x:Name="ThemeBox" Height="30" Margin="0,0,0,8"/>
+          <TextBlock x:Name="VaultLabel"/>
+          <TextBox x:Name="VaultPathBox" Height="30" Margin="0,0,0,8"/>
+          <CheckBox x:Name="AutostartBox" Margin="0,0,0,8"/>
+          <Button x:Name="BackupButton" Height="32" Margin="0,0,0,8" Click="OnBackup"/>
+          <Button x:Name="RestoreButton" Height="32" Margin="0,0,0,8" Click="OnRestore"/>
+          <Button x:Name="SaveSettingsButton" Height="36" Click="OnSaveSettings"/>
+        </StackPanel>
+      </Expander>
+      <Expander x:Name="CustomPanel" Margin="8">
+        <StackPanel Margin="8">
+                <ComboBox x:Name="ModeBox" Height="32" Margin="0,0,0,8"/>
+                <TextBlock x:Name="DomainLabel"/>
+                <TextBox x:Name="DomainBox" Height="30" Margin="0,0,0,8"/>
+                <TextBlock x:Name="LoginKindLabel"/>
+                <ComboBox x:Name="LoginKindBox" Height="30" Margin="0,0,0,8"/>
+                <TextBlock x:Name="LoginLengthLabel"/>
+                <Slider x:Name="LoginLengthSlider" Minimum="1" Maximum="64" Value="12" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <TextBlock x:Name="LoginPrefixLabel"/>
+                <TextBox x:Name="LoginPrefixBox" Height="28" Margin="0,0,0,6"/>
+                <TextBlock x:Name="LoginSuffixLabel"/>
+                <TextBox x:Name="LoginSuffixBox" Height="28" Margin="0,0,0,6"/>
+                <TextBlock x:Name="CustomCharsetLabel"/>
+                <TextBox x:Name="LoginCharsetBox" Height="28" Margin="0,0,0,8" Text="abcdefghijklmnopqrstuvwxyz0123456789"/>
+                <TextBlock x:Name="PasswordLengthLabel"/>
+                <Slider x:Name="LengthSlider" Minimum="4" Maximum="256" Value="20" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <CheckBox x:Name="UpperBox" Content="A-Z" IsChecked="True"/>
+                <CheckBox x:Name="LowerBox" Content="a-z" IsChecked="True"/>
+                <CheckBox x:Name="DigitsBox" Content="0-9" IsChecked="True"/>
+                <CheckBox x:Name="SymbolsBox" IsChecked="True"/>
+                <CheckBox x:Name="AmbiguousBox" IsChecked="True"/>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,6">
+                  <TextBlock x:Name="MinUpperLabel" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                  <TextBox x:Name="MinUpperBox" Width="40" Height="26" Text="1" Margin="0,0,8,0"/>
+                  <TextBlock x:Name="MinLowerLabel" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                  <TextBox x:Name="MinLowerBox" Width="40" Height="26" Text="1" Margin="0,0,8,0"/>
+                  <TextBlock x:Name="MinDigitsLabel" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                  <TextBox x:Name="MinDigitsBox" Width="40" Height="26" Text="1" Margin="0,0,8,0"/>
+                  <TextBlock x:Name="MinSymbolsLabel" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                  <TextBox x:Name="MinSymbolsBox" Width="40" Height="26" Text="1"/>
+                </StackPanel>
+                <ComboBox x:Name="PasswordKindBox" Height="30" Margin="0,8,0,8"/>
+                <TextBlock x:Name="PinLengthLabel"/>
+                <Slider x:Name="PinLengthSlider" Minimum="4" Maximum="32" Value="6" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <TextBlock x:Name="PassphraseWordsLabel"/>
+                <Slider x:Name="PassphraseWordsSlider" Minimum="3" Maximum="12" Value="6" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <Button x:Name="ApplyPresetButton" Height="32" Margin="0,8,0,0" Click="OnApplyPreset"/>
+                <Button x:Name="SavePresetButton" Height="32" Margin="0,8,0,0" Click="OnSavePreset"/>
+          <Button x:Name="CustomGenerate" Height="36" Click="OnCustomGenerate"/>
+        </StackPanel>
+      </Expander>
+      </StackPanel>
+    </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</Window>

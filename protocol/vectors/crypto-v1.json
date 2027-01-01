@@ -1,0 +1,42 @@
+{
+  "protocol": "secure-generator/1",
+  "argon2id": {
+    "password": "vector-master-password",
+    "saltHex": "000102030405060708090a0b0c0d0e0f",
+    "testOnly": {
+      "memoryKiB": 8192,
+      "iterations": 1,
+      "parallelism": 1,
+      "kekHex": "430dd2b925ae6efa82196827fba2e134dff677186fa3aef5ab54d6eae093e574"
+    },
+    "production": {
+      "memoryKiB": 65536,
+      "iterations": 3,
+      "parallelism": 1,
+      "kekHex": "f776163b37027e57db36983688b3773a4b4c50c2a08545c55c1bf920746a1808",
+      "measuredMs": 537
+    }
+  },
+  "record": {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "version": 1,
+    "createdAt": "2026-12-30T00:00:00.0000000Z",
+    "updatedAt": "2026-12-30T00:00:00.0000000Z",
+    "type": "pair",
+    "login": "maple.river42",
+    "password": "Vector-Pass-9!",
+    "domain": "example.test",
+    "title": "Vector",
+    "note": "fixture",
+    "tombstone": false,
+    "deviceId": "22222222-2222-2222-2222-222222222222",
+    "origin": "generated"
+  },
+  "vaultKeyHex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "envelopeHex": "534731000101000011111111111111111111111111111111000000011922202de3f4a6d47c705a4c00000164b7e92334ba35fc9208dc0310757b3ba0aaa1ef3640a884c5f9a87d9dc3e0aa385fc1149b44cebd2035bf8fa7af67b6e566dbd68ff270e9b3ffcbcb15fbb1fd7f3d0a7aea05df3c451f3e847e5f6b081803f2f5d7bd93613cebe90109fa20627f60c9fae156a4314d44b7243fc3db0f3d6b92599d9310230113891c80bcdd7ea54205c847fe9c78e190a50f4085baea868f0610b1eb996916ea9dfe9df2f27855d5d4be0f411740f25b7be727d64baf2efaed5e8f83e5eedf61823c90838b17988225bae9951572a7e4d854e7bd11c377f033e0f7996f6d59f942f076b5a4e01aaf988adbed76348ca5d37bcc0eaed1bafe5a45b1c41b6ba84d8731bf3ac75e4fc2f0c7bf665551ce3ba4079e6d9707b1bdf673b5e069d414f8f761b00bf5d7ce146bf0bf2f97099805c0de4f7ff04d86f7b6a0f8c45c43e4ed9ea372569a66ab81c2460331a1557884ea9f0b2012b91f804cd51ab08163b158e47cccd7edafe4ae99e7afd01d40092d1c5b7c904f3b153415b8ff",
+  "wrappedVaultKeyTest": {
+    "nonceB64": "f2kCwB2mlFJGmTei",
+    "ciphertextB64": "Svj2xA1QWkG9gtadRU1S1aBx80oWLruCm1ApEY7MyDc=",
+    "tagB64": "gAtHX\u002BehBkECay3BZHOthg=="
+  }
+}

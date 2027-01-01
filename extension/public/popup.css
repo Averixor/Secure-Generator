@@ -1,0 +1,28 @@
+:root { color-scheme: light dark; font-family: Segoe UI, sans-serif; }
+body { width: 360px; margin: 0; background: #f4f7fb; color: #122033; }
+body.dark { background: #101620; color: #e8eef7; }
+main { padding: 12px; }
+h1 { font-size: 18px; margin: 0 0 10px; }
+label, input, select, button { display: block; width: 100%; margin: 6px 0; box-sizing: border-box; }
+input, select, button { padding: 8px; }
+.row { display: flex; gap: 6px; }
+.row button { width: auto; flex: 1; }
+nav { display: flex; gap: 6px; margin-bottom: 8px; }
+nav button { width: auto; flex: 1; }
+ul { list-style: none; padding: 0; max-height: 280px; overflow: auto; }
+li { padding: 6px 0; border-bottom: 1px solid #ccd6e0; font-size: 12px; }
+
+[hidden] {display:none!important}
+#options {float:right;width:38px;margin-left:6px}
+button,fieldset,.row label span {border-radius:9px;border:1px solid #8294aa80}
+button,.row label {cursor:pointer}
+fieldset {margin:12px 0;padding:8px 10px}
+legend {font-weight:600}
+.row label {margin:0;position:relative}
+.row label input {position:absolute;opacity:0;width:1px}
+.row label span {display:block;text-align:center;padding:9px 0}
+.row label input:focus-visible + span {outline:2px solid #4594fc}
+.row input:checked + span, #generateBtn, button[aria-pressed=true] {color:white;background:#255bb7}
+#generateBtn {font-weight:600;padding:11px}
+li {cursor:pointer;overflow-wrap:anywhere}
+#loginOut,#passwordOut {font:15px monospace;border:1px solid #8294aa80;border-radius:6px}

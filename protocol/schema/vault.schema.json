@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://secure-generator.local/schema/vault.json",
+  "title": "SecureGeneratorVaultHeader",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "formatVersion", "kdf", "wrappedVaultKey", "createdAt"],
+  "properties": {
+    "protocol": { "const": "secure-generator/1" },
+    "formatVersion": { "const": 1 },
+    "kdf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "saltB64", "memoryKiB", "iterations", "parallelism", "hashLength"],
+      "properties": {
+        "alg": { "const": "argon2id" },
+        "saltB64": { "type": "string" },
+        "memoryKiB": { "type": "integer", "minimum": 8 },
+        "iterations": { "type": "integer", "minimum": 1 },
+        "parallelism": { "type": "integer", "minimum": 1 },
+        "hashLength": { "const": 32 }
+      }
+    },
+    "wrappedVaultKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nonceB64", "ciphertextB64", "tagB64"],
+      "properties": {
+        "nonceB64": { "type": "string" },
+        "ciphertextB64": { "type": "string" },
+        "tagB64": { "type": "string" }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time" }
+  }
+}

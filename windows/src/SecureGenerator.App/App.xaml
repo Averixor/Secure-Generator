@@ -1,0 +1,11 @@
+<Application x:Class="SecureGenerator.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+  <Application.Resources>
+    <SolidColorBrush x:Key="BgBrush" Color="#F4F7FB"/>
+    <SolidColorBrush x:Key="FgBrush" Color="#122033"/>
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#1F6FEB"/>
+  </Application.Resources>
+</Application>

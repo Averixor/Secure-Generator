@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://secure-generator.local/schema/sync-message.json",
+  "title": "SecureGeneratorSyncMessage",
+  "type": "object",
+  "required": ["type"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["hello", "helloAck", "need", "push", "ack", "error"]
+    },
+    "deviceId": { "type": "string", "format": "uuid" },
+    "unixMs": { "type": "integer" },
+    "signatureB64": { "type": "string" },
+    "versions": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "ids": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "contentHash", "envelopeB64"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "version": { "type": "integer", "minimum": 1 },
+          "contentHash": { "type": "string" },
+          "envelopeB64": { "type": "string" }
+        }
+      }
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "integer" }
+        }
+      }
+    },
+    "code": { "type": "string" },
+    "message": { "type": "string" }
+  }
+}

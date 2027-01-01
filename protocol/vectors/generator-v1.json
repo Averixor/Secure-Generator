@@ -1,0 +1,12 @@
+{
+  "impossiblePassword": {
+    "length": 4,
+    "minUpper": 2,
+    "minLower": 2,
+    "minDigits": 2,
+    "minSymbols": 2
+  },
+  "pinLength": 6,
+  "loginPrefix": "u_",
+  "loginSuffix": "_x"
+}

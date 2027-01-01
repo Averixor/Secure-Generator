@@ -1,0 +1,4 @@
+{
+  "extName": { "message": "Secure Generator" },
+  "extDescription": { "message": "Генератор логінів і паролів із локальною зашифрованою історією." }
+}

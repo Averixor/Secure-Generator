@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Generator</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main>
+    <h1>Secure Generator</h1>
+    <section id="unlock">
+      <label><span id="masterLabel">Майстер-пароль</span> <input id="master" type="password" /></label>
+      <label id="confirmWrap"><span id="confirmLabel">Повтор пароля</span> <input id="confirm" type="password" /></label>
+      <button id="unlockBtn">Розблокувати</button>
+      <p id="unlockError"></p>
+    </section>
+    <section id="app" hidden>
+      <button id="options" data-tab="set">⚙</button><nav>
+        <button data-tab="gen" aria-pressed="true">Генератор</button>
+        <button data-tab="hist">Паролі</button>
+
+      </nav>
+      <div id="tab-gen">
+<fieldset><legend id="loginLevelCaption"></legend><div class="row"><label><input type="radio" name="loginLevel" value="0" /><span data-level="0"></span></label><label><input type="radio" name="loginLevel" value="1" checked/><span data-level="1"></span></label><label><input type="radio" name="loginLevel" value="2" /><span data-level="2"></span></label></div></fieldset>
+<fieldset><legend id="passwordLevelCaption"></legend><div class="row"><label><input type="radio" name="passwordLevel" value="0" /><span data-level="0"></span></label><label><input type="radio" name="passwordLevel" value="1" checked/><span data-level="1"></span></label><label><input type="radio" name="passwordLevel" value="2" /><span data-level="2"></span></label></div></fieldset>
+        <button id="generateBtn">Згенерувати</button>
+        <input id="loginOut" readonly />
+        <input id="passwordOut" readonly />
+        <div class="row">
+          <button id="copyLogin">Копіювати логін</button>
+          <button id="copyPassword">Копіювати пароль</button>
+          <button id="copyBoth">Копіювати обидва</button>
+        </div>
+        <p id="status"></p>
+      </div>
+      <div id="tab-hist" hidden>
+        <input id="search" placeholder="Пошук" />
+        <ul id="history"></ul>
+        <input id="histPassword" readonly type="password" hidden />
+        <input id="histTitle" placeholder="Назва" />
+        <input id="histDomain" placeholder="Домен" />
+        <input id="histNote" placeholder="Нотатка" />
+        <div class="row">
+          <button id="saveMeta">Зберегти</button>
+          <button id="copyHistLogin">Копіювати логін</button>
+          <button id="copyHistPassword">Копіювати пароль</button>
+          <button id="deleteHist">Видалити</button>
+        </div>
+        <p id="histStatus"></p>
+      </div>
+      <div id="tab-set" hidden>
+        <input id="domain" /><button id="useTab"></button>
+        <label><span id="languageLabel">Мова</span>
+          <select id="lang"><option value="uk">Українська</option><option value="en">English</option><option value="ru">Русский</option></select>
+        </label>
+        <label><span id="themeLabel">Тема</span>
+          <select id="theme"><option value="system">Системна</option><option value="light">Світла</option><option value="dark">Темна</option></select>
+        </label>
+        <button id="grantClipboardRead">Дозволити перевірку буфера</button>
+        <button id="nativeSync">Синхронізація з Windows</button>
+        <button id="lockBtn">Заблокувати</button>
+        <p id="syncStatus"></p>
+        <p id="clipHint" style="font-size:11px;opacity:0.8;">Автоочищення працює, поки відкрите вікно розширення і надано читання буфера. Чужі дані буфера не змінюються.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

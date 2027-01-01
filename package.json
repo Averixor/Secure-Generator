@@ -1,0 +1,11 @@
+{
+  "name": "secure-generator",
+  "private": true,
+  "devDependencies": {
+    "@cspell/dict-java": "^5.0.13",
+    "@cspell/dict-kotlin": "^1.1.2",
+    "@cspell/dict-ru_ru": "2.3.6",
+    "@cspell/dict-uk-ua": "^4.0.8",
+    "cspell": "10.7.0"
+  }
+}

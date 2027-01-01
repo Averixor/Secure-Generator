@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Secure Generator"
+           Manufacturer="Averixor"
+           Version="1.1.2"
+           UpgradeCode="8f2c6d1a-4b77-4c2e-9a11-6d0f2c7b91e4"
+           Scope="perUser">
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Secure Generator is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="SecureGenerator" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppProgramMenu" Name="Secure Generator" />
+    </StandardDirectory>
+    <Component Id="ProgramsFolderCleanup" Directory="ProgramsFolder" Guid="3C1E8A44-7B2F-4D91-9E55-1A0C6F8B2D70">
+      <CreateFolder />
+      <RemoveFolder Id="RemoveProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\Averixor\SecureGenerator" Name="programsFolder" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <Feature Id="Main" Title="Secure Generator" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="ProgramsFolderCleanup" />
+    </Feature>
+    <CustomAction Id="RegisterNativeHost"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]SecureGenerator.NativeHost.exe&quot; --register"
+                  Execute="deferred"
+                  Impersonate="yes"
+                  Return="check" />
+    <InstallExecuteSequence>
+      <Custom Action="RegisterNativeHost" After="InstallFiles" Condition="NOT REMOVE" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

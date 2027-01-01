@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://secure-generator.local/schema/history-record.json",
+  "title": "SecureGeneratorHistoryRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "createdAt",
+    "updatedAt",
+    "type",
+    "login",
+    "password",
+    "tombstone",
+    "deviceId",
+    "origin"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "version": { "type": "integer", "minimum": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "type": { "type": "string", "enum": ["login", "password", "pair"] },
+    "login": { "type": ["string", "null"] },
+    "password": { "type": ["string", "null"] },
+    "domain": { "type": ["string", "null"] },
+    "title": { "type": ["string", "null"] },
+    "note": { "type": ["string", "null"] },
+    "tombstone": { "type": "boolean" },
+    "deviceId": { "type": "string", "format": "uuid" },
+    "conflictOf": { "type": ["string", "null"], "format": "uuid" },
+    "origin": { "type": "string", "enum": ["generated", "edited", "conflict"] }
+  }
+}

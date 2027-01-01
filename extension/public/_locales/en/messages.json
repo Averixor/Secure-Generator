@@ -1,0 +1,4 @@
+{
+  "extName": { "message": "Secure Generator" },
+  "extDescription": { "message": "Generate logins and passwords and keep an encrypted local history." }
+}
